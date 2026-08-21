@@ -1,0 +1,15 @@
+# Local Python environment and caches
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Local Expo/build output
+.expo/
+node_modules/
+
+# Local user database and secrets
+users.json
+.env
+.env.*
+!.env.example

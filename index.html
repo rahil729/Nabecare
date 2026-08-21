@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NabeCare - Healthcare Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container" id="appShell">
+        <!-- Animated Background Elements -->
+        <div class="bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+
+        <div id="homePage" class="home-page hidden">
+            <header class="home-header">
+                <div>
+                    <p class="eyebrow">Welcome back</p>
+                    <h1>Hi, <span id="userName">Aarav</span></h1>
+                </div>
+                <button class="ghost-btn" id="logoutBtn">Logout</button>
+            </header>
+
+            <section class="hero-card">
+                <div>
+                    <p class="eyebrow">Today’s care snapshot</p>
+                    <h2>Your wellness plan is on track</h2>
+                    <p>Book appointments, review reports, and stay connected with your care team in one place.</p>
+                </div>
+                <button class="primary-btn">Book Appointment</button>
+            </section>
+
+            <section class="dashboard-grid">
+                <article class="card">
+                    <div class="card-icon"><i class="fas fa-calendar-check"></i></div>
+                    <h3>Upcoming Visit</h3>
+                    <p>General Checkup • Tomorrow, 10:30 AM</p>
+                </article>
+                <article class="card">
+                    <div class="card-icon"><i class="fas fa-file-medical"></i></div>
+                    <h3>Health Reports</h3>
+                    <p>3 new reports ready to review</p>
+                </article>
+                <article class="card">
+                    <div class="card-icon"><i class="fas fa-comments"></i></div>
+                    <h3>Care Team</h3>
+                    <p>Message your doctor instantly</p>
+                </article>
+            </section>
+        </div>
+
+        <!-- Left Side - Branding -->
+        <div class="brand-section">
+            <div class="brand-content">
+                <div class="brand-logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>NabeCare</span>
+                </div>
+                <h1>Your Health,<br>Our Priority</h1>
+                <p>India's trusted digital healthcare platform. Secure access using your Aadhaar or ABHA ID.</p>
+                
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>ABHA Enabled</h4>
+                            <p>Ayushman Bharat Health Account integration</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>Aadhaar Verified</h4>
+                            <p>Secure authentication with Aadhaar</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>End-to-End Encrypted</h4>
+                            <p>Your medical data stays private & secure</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="brand-footer">
+                    <i class="fas fa-circle-check"></i> 
+                    <span>Ayushman Bharat Digital Mission Compliant</span>
+                </div>
+
+                <section class="brand-intro">
+                    <div class="brand-intro-header">
+                        <p class="eyebrow">Introducing NabeCare</p>
+                        <h2>Making care simpler, more human, and easier to navigate.</h2>
+                        <p>Our mission is to transform everyday care experiences by connecting patients, providers, and health services through one digital platform.</p>
+                    </div>
+
+                    <div class="intro-grid">
+                        <article class="intro-card">
+                            <h3>What is NabeCare?</h3>
+                            <p>NabeCare is a digital health platform built to simplify healthcare access in India. It connects patients with doctors, enables easy appointment booking, provides telehealth services, and offers personalized care management.</p>
+                        </article>
+
+                        <article class="intro-card">
+                            <h3>Core Features</h3>
+                            <ul>
+                                <li>Easy appointment booking</li>
+                                <li>Telehealth consultations</li>
+                                <li>Secure patient record management</li>
+                                <li>Emergency assistance and lab test facilitation</li>
+                                <li>Health tracking and wellness goals</li>
+                            </ul>
+                        </article>
+
+                        <article class="intro-card">
+                            <h3>The NabeCare Advantage</h3>
+                            <ul>
+                                <li>Save time with streamlined care coordination</li>
+                                <li>Access expert care remotely</li>
+                                <li>Improve outcomes with proactive monitoring</li>
+                                <li>Reduce costs with optimized care journeys</li>
+                                <li>Get 24/7 availability when you need it most</li>
+                            </ul>
+                        </article>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Right Side - Auth Forms -->
+        <div class="auth-section">
+            <div class="auth-container">
+                <!-- Tab Switcher -->
+                <div class="tab-switcher">
+                    <button class="tab-btn active" data-tab="login">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+                    <button class="tab-btn" data-tab="signup">
+                        <i class="fas fa-user-plus"></i> Register
+                    </button>
+                </div>
+
+                <!-- ========== LOGIN FORM ========== -->
+                <div id="login-form" class="form-panel active">
+                    <div class="form-header">
+                        <h2>Welcome Back</h2>
+                        <p>Sign in using your Aadhaar or ABHA ID</p>
+                    </div>
+
+                    <form id="loginForm" novalidate>
+                        <!-- ID Type Selector -->
+                        <div class="id-type-selector">
+                            <label class="id-option">
+                                <input type="radio" name="loginIdType" value="aadhaar" checked>
+                                <span class="id-label">
+                                    <i class="fas fa-id-card"></i>
+                                    Aadhaar
+                                </span>
+                            </label>
+                            <label class="id-option">
+                                <input type="radio" name="loginIdType" value="abha">
+                                <span class="id-label">
+                                    <i class="fas fa-notes-medical"></i>
+                                    ABHA ID
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="input-group" id="loginIdGroup">
+                            <label for="loginId">
+                                <i class="fas fa-id-card"></i>
+                                <span id="loginIdLabel">Aadhaar Number</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                id="loginId" 
+                                placeholder="Enter 12-digit Aadhaar number" 
+                                maxlength="14"
+                                autocomplete="off"
+                                required
+                            >
+                            <span class="input-hint" id="loginIdHint">Format: XXXX XXXX XXXX</span>
+                            <span class="error-message" id="loginIdError"></span>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="loginPassword">
+                                <i class="fas fa-lock"></i>
+                                Password
+                            </label>
+                            <div class="password-wrapper">
+                                <input 
+                                    type="password" 
+                                    id="loginPassword" 
+                                    placeholder="Enter your password"
+                                    autocomplete="current-password"
+                                    required
+                                >
+                                <button type="button" class="toggle-password" onclick="togglePassword('loginPassword', this)">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="error-message" id="loginPasswordError"></span>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="rememberMe">
+                                <span class="checkmark"></span>
+                                Remember me
+                            </label>
+                            <a href="#" class="forgot-link" onclick="showForgotPassword()">
+                                <i class="fas fa-key"></i> Forgot Password?
+                            </a>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            <span>Sign In</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </form>
+
+                    <div class="divider">
+                        <span>or continue with</span>
+                    </div>
+
+                    <div class="social-login">
+                        <button class="social-btn otp-btn" onclick="showOtpLogin()">
+                            <i class="fas fa-mobile-alt"></i>
+                            Login with OTP
+                        </button>
+                        <button class="social-btn qr-btn">
+                            <i class="fas fa-qrcode"></i>
+                            Scan QR
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ========== SIGNUP FORM ========== -->
+                <div id="signup-form" class="form-panel">
+                    <div class="form-header">
+                        <h2>Create Account</h2>
+                        <p>Join NabeCare with your Aadhaar & ABHA</p>
+                    </div>
+
+                    <form id="signupForm" novalidate>
+                        <div class="progress-steps">
+                            <div class="step active" data-step="1">
+                                <span class="step-num">1</span>
+                                <span class="step-text">Personal</span>
+                            </div>
+                            <div class="step-line"></div>
+                            <div class="step" data-step="2">
+                                <span class="step-num">2</span>
+                                <span class="step-text">Identity</span>
+                            </div>
+                            <div class="step-line"></div>
+                            <div class="step" data-step="3">
+                                <span class="step-num">3</span>
+                                <span class="step-text">Security</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 1: Personal Info -->
+                        <div class="step-content active" data-step="1">
+                            <div class="input-group">
+                                <label for="fullName">
+                                    <i class="fas fa-user"></i>
+                                    Full Name
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="fullName" 
+                                    placeholder="Enter your full name"
+                                    required
+                                >
+                                <span class="error-message" id="fullNameError"></span>
+                            </div>
+
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="dob">
+                                        <i class="fas fa-calendar"></i>
+                                        Date of Birth
+                                    </label>
+                                    <input 
+                                        type="date" 
+                                        id="dob" 
+                                        required
+                                    >
+                                    <span class="error-message" id="dobError"></span>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="gender">
+                                        <i class="fas fa-venus-mars"></i>
+                                        Gender
+                                    </label>
+                                    <select id="gender" required>
+                                        <option value="" disabled selected>Select</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                    <span class="error-message" id="genderError"></span>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="phone">
+                                    <i class="fas fa-phone"></i>
+                                    Mobile Number
+                                </label>
+                                <input 
+                                    type="tel" 
+                                    id="phone" 
+                                    placeholder="Enter 10-digit mobile number"
+                                    maxlength="10"
+                                    required
+                                >
+                                <span class="error-message" id="phoneError"></span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="email">
+                                    <i class="fas fa-envelope"></i>
+                                    Email Address
+                                </label>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    placeholder="Enter your email"
+                                    required
+                                >
+                                <span class="error-message" id="emailError"></span>
+                            </div>
+
+                            <button type="button" class="next-step-btn" onclick="nextSignupStep(2)">
+                                Next Step <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+                        <!-- Step 2: Identity Info -->
+                        <div class="step-content" data-step="2">
+                            <div class="input-group">
+                                <label for="aadhaar">
+                                    <i class="fas fa-id-card"></i>
+                                    Aadhaar Number
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="aadhaar" 
+                                    placeholder="Enter 12-digit Aadhaar number"
+                                    maxlength="14"
+                                    required
+                                >
+                                <span class="input-hint">Format: XXXX XXXX XXXX</span>
+                                <span class="error-message" id="aadhaarError"></span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="abha">
+                                    <i class="fas fa-notes-medical"></i>
+                                    ABHA ID (optional)
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="abha" 
+                                    placeholder="Enter 14-digit ABHA ID" 
+                                    maxlength="17"
+                                >
+                                <span class="input-hint">Format: XX-XXXX-XXXX-XXXX</span>
+                                <span class="error-message" id="abhaError"></span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="address">
+                                    <i class="fas fa-home"></i>
+                                    Address
+                                </label>
+                                <textarea 
+                                    id="address" 
+                                    placeholder="Enter your address"
+                                    rows="3"
+                                ></textarea>
+                            </div>
+
+                            <div class="btn-row">
+                                <button type="button" class="prev-step-btn" onclick="prevSignupStep(1)">
+                                    <i class="fas fa-arrow-left"></i> Back
+                                </button>
+                                <button type="button" class="next-step-btn" onclick="nextSignupStep(3)">
+                                    Next Step <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Security -->
+                        <div class="step-content" data-step="3">
+                            <div class="input-group">
+                                <label for="signupPassword">
+                                    <i class="fas fa-lock"></i>
+                                    Create Password
+                                </label>
+                                <div class="password-wrapper">
+                                    <input 
+                                        type="password" 
+                                        id="signupPassword" 
+                                        placeholder="Create a strong password"
+                                        autocomplete="new-password"
+                                        required
+                                    >
+                                    <button type="button" class="toggle-password" onclick="togglePassword('signupPassword', this)">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="password-strength">
+                                    <div class="strength-bar" id="strengthBar"></div>
+                                </div>
+                                <span class="error-message" id="signupPasswordError"></span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="confirmPassword">
+                                    <i class="fas fa-check-circle"></i>
+                                    Confirm Password
+                                </label>
+                                <div class="password-wrapper">
+                                    <input 
+                                        type="password" 
+                                        id="confirmPassword" 
+                                        placeholder="Re-enter your password"
+                                        autocomplete="new-password"
+                                        required
+                                    >
+                                    <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword', this)">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <span class="error-message" id="confirmPasswordError"></span>
+                            </div>
+
+                            <div class="input-group checkbox-group">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="agreeTerms" required>
+                                    <span class="checkmark"></span>
+                                    <span class="checkbox-text">
+                                        I agree to the <a href="#">Terms of Service</a> & <a href="#">Privacy Policy</a>
+                                    </span>
+                                </label>
+                                <span class="error-message" id="agreeTermsError"></span>
+                            </div>
+
+                            <div class="btn-row">
+                                <button type="button" class="prev-step-btn" onclick="prevSignupStep(2)">
+                                    <i class="fas fa-arrow-left"></i> Back
+                                </button>
+                                <button type="submit" class="submit-btn">
+                                    <span>Create Account</span>
+                                    <i class="fas fa-user-check"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- ========== FORGOT PASSWORD ========== -->
+                <div id="forgot-password" class="form-panel">
+                    <div class="form-header">
+                        <button class="back-btn" onclick="hideForgotPassword()">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <h2>Reset Password</h2>
+                        <p>Enter your Aadhaar or ABHA ID to reset</p>
+                    </div>
+
+                    <form id="forgotForm">
+                        <div class="input-group">
+                            <label for="resetId">
+                                <i class="fas fa-id-card"></i>
+                                Aadhaar / ABHA ID
+                            </label>
+                            <input 
+                                type="text" 
+                                id="resetId" 
+                                placeholder="Enter your Aadhaar or ABHA ID"
+                                required
+                            >
+                            <span class="error-message" id="resetIdError"></span>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Send OTP</span>
+                        </button>
+                    </form>
+
+                    <div class="divider"><span>OR</span></div>
+
+                    <p class="help-text">
+                        <i class="fas fa-headset"></i>
+                        Contact support for help: <strong>1800-NABE-CARE</strong>
+                    </p>
+                </div>
+
+                <!-- ========== OTP LOGIN ========== -->
+                <div id="otp-login" class="form-panel">
+                    <div class="form-header">
+                        <button class="back-btn" onclick="hideOtpLogin()">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <h2>OTP Login</h2>
+                        <p>Enter your registered mobile number</p>
+                    </div>
+
+                    <form id="otpForm">
+                        <div class="input-group">
+                            <label for="otpPhone">
+                                <i class="fas fa-mobile-alt"></i>
+                                Mobile Number
+                            </label>
+                            <input 
+                                type="tel" 
+                                id="otpPhone" 
+                                placeholder="Enter 10-digit mobile number"
+                                maxlength="10"
+                                required
+                            >
+                            <span class="error-message" id="otpPhoneError"></span>
+                        </div>
+
+                        <div id="otpSection" class="hidden">
+                            <div class="input-group">
+                                <label for="otpCode">
+                                    <i class="fas fa-key"></i>
+                                    Enter OTP
+                                </label>
+                                <div class="otp-inputs">
+                                    <input type="text" maxlength="1" class="otp-box" data-index="0" autofocus>
+                                    <input type="text" maxlength="1" class="otp-box" data-index="1">
+                                    <input type="text" maxlength="1" class="otp-box" data-index="2">
+                                    <input type="text" maxlength="1" class="otp-box" data-index="3">
+                                    <input type="text" maxlength="1" class="otp-box" data-index="4">
+                                    <input type="text" maxlength="1" class="otp-box" data-index="5">
+                                </div>
+                                <span class="error-message" id="otpCodeError"></span>
+                            </div>
+
+                            <div class="timer-text" id="otpTimer">
+                                Resend OTP in <span id="timerCount">30</span>s
+                            </div>
+                            <button type="button" class="resend-btn" id="resendOtp" disabled>
+                                <i class="fas fa-redo"></i> Resend OTP
+                            </button>
+                        </div>
+
+                        <button type="submit" class="submit-btn" id="otpSubmitBtn">
+                            <span>Send OTP</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
