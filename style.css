@@ -255,11 +255,11 @@ body {
 
 .brand-intro {
     margin-top: 38px;
-    background: rgba(255, 255, 255, 0.14);
-    border-radius: var(--radius-lg);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    padding: 28px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    padding: 36px;
+    box-shadow: 0 20px 52px rgba(0, 0, 0, 0.16);
 }
 
 .brand-intro-header {
@@ -286,14 +286,15 @@ body {
 }
 
 .intro-card {
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: var(--radius-md);
-    padding: 22px;
-    min-height: 220px;
+    padding: 0 18px;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     gap: 12px;
+}
+
+.intro-card + .intro-card {
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .intro-card h3 {
@@ -328,6 +329,18 @@ body {
     color: var(--accent);
     font-size: 18px;
     line-height: 1;
+}
+
+@media (max-width: 1100px) {
+    .intro-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .intro-card + .intro-card {
+        border-left: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        padding-top: 18px;
+    }
 }
 
 /* ==========================================
@@ -1167,32 +1180,50 @@ body {
    ========================================== */
 .home-page {
     width: 100%;
-    padding: 40px;
+    padding: 28px 5vw 56px;
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 22px;
     position: relative;
     z-index: 2;
+    background: #f7fafb;
 }
 
 .home-header,
-.hero-card,
-.card {
+.dashboard-panel {
     background: var(--bg-white);
     border: 1px solid var(--border-light);
     box-shadow: var(--shadow-sm);
-    border-radius: var(--radius-lg);
+    border-radius: 16px;
 }
 
 .home-header {
-    padding: 24px 28px;
+    padding: 16px 20px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 28px;
+}
+
+.home-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 245px;
+}
+
+.home-brand-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--primary-gradient);
+    color: white;
+    font-size: 18px;
 }
 
 .home-header h1 {
-    font-size: 28px;
+    font-size: 22px;
     margin-top: 4px;
 }
 
@@ -1205,18 +1236,46 @@ body {
 }
 
 .ghost-btn,
-.primary-btn {
+.primary-btn,
+.action-tile,
+.outline-btn,
+.text-btn,
+.icon-btn {
     border: none;
-    border-radius: 999px;
-    padding: 12px 18px;
     font-family: inherit;
     cursor: pointer;
     font-weight: 600;
 }
 
+.home-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.home-nav a {
+    color: var(--text-gray);
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.home-nav a.active,
+.home-nav a:hover {
+    color: var(--primary-dark);
+    background: var(--primary-light);
+}
+
 .ghost-btn {
     background: var(--bg-light);
     color: var(--text-dark);
+    padding: 10px 14px;
+    white-space: nowrap;
 }
 
 .primary-btn {
@@ -1255,53 +1314,314 @@ body {
 .card-icon {
     width: 44px;
     height: 44px;
-    border-radius: 12px;
-    background: var(--primary-light);
+    .dashboard-main {
+        width: min(1160px, 100%);
+        margin: 0 auto;
+    }
+
+    .welcome-banner {
+        padding: 34px 40px;
+        min-height: 188px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        overflow: hidden;
+        border-radius: 18px;
+        color: white;
+        background: linear-gradient(115deg, #075f6b, #0a8d96 68%, #f0a500 180%);
+        box-shadow: var(--shadow-md);
+    }
+
+    .welcome-banner .eyebrow {
+        color: #a9e6e8;
+    }
+
+    .welcome-banner h2 {
+        font-size: clamp(26px, 3vw, 38px);
+        margin: 10px 0 8px;
+        letter-spacing: -0.5px;
+    }
+
+    .welcome-banner p:last-child {
+        color: rgba(255, 255, 255, 0.82);
+        line-height: 1.6;
+    }
+
+    .banner-art {
+        width: 112px;
+        height: 112px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.14);
+        color: #f9d37b;
+        font-size: 52px;
+    }
+
+    .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin: 18px 0;
+    }
+
+    .action-tile {
+        padding: 17px 18px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-align: left;
+        color: var(--text-dark);
+        background: white;
+        border: 1px solid var(--border-light);
+        border-radius: 12px;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .action-tile > i:first-child {
+        color: var(--primary);
+        font-size: 18px;
+    }
+
+    .action-tile:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+    }
+
+    .primary-action {
+        color: white;
+        background: var(--primary-gradient);
+        border-color: transparent;
+    }
+
+    .primary-action > i:first-child {
+        color: white;
+    }
+
+    .tile-arrow {
+        margin-left: auto;
+        font-size: 12px;
+        opacity: 0.65;
+    }
+
+    .dashboard-columns {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.85fr);
+        gap: 18px;
+    }
+
+    .dashboard-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .dashboard-panel {
+        padding: 24px;
+    }
+
+    .panel-heading {
+        display: flex;
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--primary);
     margin-bottom: 14px;
-}
-
-.card h3 {
+    .panel-heading h3 {
+        font-size: 19px;
+        margin-top: 7px;
     font-size: 18px;
     margin-bottom: 8px;
-}
-
-.card p {
+    .text-btn {
+        color: var(--primary);
+        background: transparent;
+        font-size: 12px;
     color: var(--text-gray);
     line-height: 1.6;
-}
-
-/* ==========================================
-   RESPONSIVE DESIGN
+    .appointment-detail {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-top: 22px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border-light);
    ========================================== */
 @media (max-width: 1024px) {
-    .brand-content h1 {
-        font-size: 34px;
+    .date-tile {
+        width: 58px;
+        height: 66px;
+        flex: 0 0 auto;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        background: var(--primary-light);
+        color: var(--primary-dark);
+        border-radius: 10px;
+    }
+
+    .date-tile strong {
+        font-size: 25px;
+        line-height: 1;
+    }
+
+    .date-tile span {
+        font-size: 10px;
+        font-weight: 800;
+        margin-top: 4px;
+    }
+
+    .appointment-info {
+        flex: 1;
+    }
+
+    .appointment-info h4,
+    .doctor-row h4 {
+        font-size: 14px;
+        margin-bottom: 7px;
+    }
+
+    .appointment-info p,
+    .doctor-row p,
+    .wellness-goal p {
+        color: var(--text-gray);
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .appointment-info i {
+        color: var(--primary);
+        width: 16px;
+    }
+
+    .icon-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        color: var(--primary);
+        background: var(--primary-light);
     }
 }
-
-@media (max-width: 768px) {
-    .container {
-        flex-direction: column;
+    .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 22px;
     }
+
+    .metric {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 10px;
+        background: var(--bg-light);
+        border-radius: 10px;
+    }
+
+    .metric-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
 
     .home-page {
         padding: 24px 16px;
     }
 
+    .metric-icon.teal { color: var(--primary); background: var(--primary-light); }
+    .metric-icon.orange { color: #d98900; background: #fff3d8; }
+    .metric-icon.green { color: #27834a; background: #e4f5e9; }
+
+    .metric strong,
+    .metric small {
+        display: block;
+    }
+
+    .metric strong {
+        font-size: 16px;
     .home-header,
     .hero-card {
-        flex-direction: column;
-        align-items: flex-start;
-    }
+    .metric small {
+        color: var(--text-gray);
+        font-size: 10px;
+        margin-top: 3px;
 
     .dashboard-grid {
-        grid-template-columns: 1fr;
+    .metric em {
+        font-style: normal;
+        color: var(--text-light);
     }
 
+    .doctor-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 22px;
+    }
+
+    .doctor-row + .doctor-row {
+        margin-top: 16px;
+    }
+
+    .avatar {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        color: white;
+        background: #0a8d96;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .avatar.purple { background: #7270a8; }
+    .online-dot { width: 8px; height: 8px; border-radius: 50%; background: #35b86b; margin-left: auto; }
+    .online-dot.away { background: var(--accent); }
+
+    .outline-btn {
+        width: 100%;
+        margin-top: 22px;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        color: var(--primary-dark);
+        background: white;
+    }
+
+    .outline-btn i {
+        margin-right: 7px;
+    }
+
+    .wellness-goal {
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border-light);
+    }
+
+    .goal-label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--text-gray);
+    }
+
+    .goal-label strong {
+        color: var(--primary);
+    }
+
+    .progress-track {
+        height: 7px;
+        margin: 12px 0 8px;
+        overflow: hidden;
+        border-radius: 99px;
+        background: var(--primary-light);
+    }
+
+    .progress-track span {
+        display: block;
+        width: 68%;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--primary-gradient);
     .brand-section {
         padding: 40px 24px 32px;
     }
