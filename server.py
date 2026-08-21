@@ -56,14 +56,17 @@ class AuthBackend:
         return user
 
     def authenticate_user(self, identifier: str, password: str) -> bool:
+        return self.find_user(identifier, password) is not None
+
+    def find_user(self, identifier: str, password: str) -> Optional[Dict[str, Any]]:
         users = self._read_users()
         normalized_identifier = self._normalize_id(identifier)
         for user in users:
             aadhaar = self._normalize_id(user.get("aadhaar") or "")
             abha = self._normalize_id(user.get("abha") or "")
             if (aadhaar and aadhaar == normalized_identifier) or (abha and abha == normalized_identifier):
-                return user.get("password") == password
-        return False
+                return user if user.get("password") == password else None
+        return None
 
 
 backend = AuthBackend()
@@ -107,8 +110,13 @@ class AuthHandler(BaseHTTPRequestHandler):
         if parsed.path == "/login":
             identifier = str(payload.get("identifier", "")).strip()
             password = str(payload.get("password", "")).strip()
-            if backend.authenticate_user(identifier, password):
-                self._send_json(200, {"success": True, "message": "Login successful"})
+            user = backend.find_user(identifier, password)
+            if user:
+                self._send_json(200, {
+                    "success": True,
+                    "message": "Login successful",
+                    "user": {"fullName": user.get("fullName", "Patient")},
+                })
             else:
                 self._send_json(401, {"success": False, "message": "Invalid credentials"})
             return

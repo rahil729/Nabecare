@@ -1314,6 +1314,15 @@ body {
 .card-icon {
     width: 44px;
     height: 44px;
+    border-radius: 12px;
+    background: var(--primary-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    margin-bottom: 14px;
+}
+
     .dashboard-main {
         width: min(1160px, 100%);
         margin: 0 auto;
@@ -1422,22 +1431,22 @@ body {
 
     .panel-heading {
         display: flex;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--primary);
-    margin-bottom: 14px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
     .panel-heading h3 {
         font-size: 19px;
         margin-top: 7px;
-    font-size: 18px;
-    margin-bottom: 8px;
+    }
+
     .text-btn {
         color: var(--primary);
         background: transparent;
         font-size: 12px;
-    color: var(--text-gray);
-    line-height: 1.6;
+    }
+
     .appointment-detail {
         display: flex;
         align-items: center;
@@ -1445,8 +1454,8 @@ body {
         margin-top: 22px;
         padding-top: 20px;
         border-top: 1px solid var(--border-light);
-   ========================================== */
-@media (max-width: 1024px) {
+    }
+
     .date-tile {
         width: 58px;
         height: 66px;
@@ -1459,39 +1468,15 @@ body {
         border-radius: 10px;
     }
 
-    .date-tile strong {
-        font-size: 25px;
-        line-height: 1;
-    }
-
-    .date-tile span {
-        font-size: 10px;
-        font-weight: 800;
-        margin-top: 4px;
-    }
-
-    .appointment-info {
-        flex: 1;
-    }
-
+    .date-tile strong { font-size: 25px; line-height: 1; }
+    .date-tile span { font-size: 10px; font-weight: 800; margin-top: 4px; }
+    .appointment-info { flex: 1; }
     .appointment-info h4,
-    .doctor-row h4 {
-        font-size: 14px;
-        margin-bottom: 7px;
-    }
-
+    .doctor-row h4 { font-size: 14px; margin-bottom: 7px; }
     .appointment-info p,
     .doctor-row p,
-    .wellness-goal p {
-        color: var(--text-gray);
-        font-size: 12px;
-        line-height: 1.8;
-    }
-
-    .appointment-info i {
-        color: var(--primary);
-        width: 16px;
-    }
+    .wellness-goal p { color: var(--text-gray); font-size: 12px; line-height: 1.8; }
+    .appointment-info i { color: var(--primary); width: 16px; }
 
     .icon-btn {
         width: 34px;
@@ -1500,128 +1485,46 @@ body {
         color: var(--primary);
         background: var(--primary-light);
     }
-}
-    .metric-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-        margin-top: 22px;
-    }
 
-    .metric {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 14px 10px;
-        background: var(--bg-light);
-        border-radius: 10px;
-    }
-
-    .metric-icon {
-        width: 34px;
-        height: 34px;
-        border-radius: 9px;
-
-    .home-page {
-        padding: 24px 16px;
-    }
-
+    .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; }
+    .metric { display: flex; align-items: center; gap: 10px; padding: 14px 10px; background: var(--bg-light); border-radius: 10px; }
+    .metric-icon { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; }
     .metric-icon.teal { color: var(--primary); background: var(--primary-light); }
     .metric-icon.orange { color: #d98900; background: #fff3d8; }
     .metric-icon.green { color: #27834a; background: #e4f5e9; }
+    .metric strong, .metric small { display: block; }
+    .metric strong { font-size: 16px; }
+    .metric small { color: var(--text-gray); font-size: 10px; margin-top: 3px; }
+    .metric em { font-style: normal; color: var(--text-light); }
 
-    .metric strong,
-    .metric small {
-        display: block;
-    }
-
-    .metric strong {
-        font-size: 16px;
-    .home-header,
-    .hero-card {
-    .metric small {
-        color: var(--text-gray);
-        font-size: 10px;
-        margin-top: 3px;
-
-    .dashboard-grid {
-    .metric em {
-        font-style: normal;
-        color: var(--text-light);
-    }
-
-    .doctor-row {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-top: 22px;
-    }
-
-    .doctor-row + .doctor-row {
-        margin-top: 16px;
-    }
-
-    .avatar {
-        width: 40px;
-        height: 40px;
-        display: grid;
-        place-items: center;
-        border-radius: 50%;
-        color: white;
-        background: #0a8d96;
-        font-size: 12px;
-        font-weight: 700;
-    }
-
+    .doctor-row { display: flex; align-items: center; gap: 12px; margin-top: 22px; }
+    .doctor-row + .doctor-row { margin-top: 16px; }
+    .avatar { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; color: white; background: #0a8d96; font-size: 12px; font-weight: 700; }
     .avatar.purple { background: #7270a8; }
     .online-dot { width: 8px; height: 8px; border-radius: 50%; background: #35b86b; margin-left: auto; }
     .online-dot.away { background: var(--accent); }
+    .outline-btn { width: 100%; margin-top: 22px; padding: 12px; border: 1px solid var(--border); border-radius: 9px; color: var(--primary-dark); background: white; }
+    .outline-btn i { margin-right: 7px; }
+    .wellness-goal { margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--border-light); }
+    .goal-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-gray); }
+    .goal-label strong { color: var(--primary); }
+    .progress-track { height: 7px; margin: 12px 0 8px; overflow: hidden; border-radius: 99px; background: var(--primary-light); }
+    .progress-track span { display: block; width: 68%; height: 100%; border-radius: inherit; background: var(--primary-gradient); }
 
-    .outline-btn {
-        width: 100%;
-        margin-top: 22px;
-        padding: 12px;
-        border: 1px solid var(--border);
-        border-radius: 9px;
-        color: var(--primary-dark);
-        background: white;
-    }
+@media (max-width: 1100px) {
+    .dashboard-columns { grid-template-columns: 1fr; }
+}
 
-    .outline-btn i {
-        margin-right: 7px;
-    }
-
-    .wellness-goal {
-        margin-top: 25px;
-        padding-top: 20px;
-        border-top: 1px solid var(--border-light);
-    }
-
-    .goal-label {
-        display: flex;
-        justify-content: space-between;
-        font-size: 12px;
-        color: var(--text-gray);
-    }
-
-    .goal-label strong {
-        color: var(--primary);
-    }
-
-    .progress-track {
-        height: 7px;
-        margin: 12px 0 8px;
-        overflow: hidden;
-        border-radius: 99px;
-        background: var(--primary-light);
-    }
-
-    .progress-track span {
-        display: block;
-        width: 68%;
-        height: 100%;
-        border-radius: inherit;
-        background: var(--primary-gradient);
+@media (max-width: 768px) {
+    .home-page { padding: 24px 16px; }
+    .home-header { align-items: stretch; flex-wrap: wrap; }
+    .home-brand { flex: 1; }
+    .home-nav { order: 3; flex-basis: 100%; overflow-x: auto; }
+    .welcome-banner { padding: 28px 24px; }
+    .banner-art { display: none; }
+    .quick-actions { grid-template-columns: 1fr; }
+    .dashboard-panel { padding: 20px; }
+    .metric-grid { grid-template-columns: 1fr; }
     .brand-section {
         padding: 40px 24px 32px;
     }

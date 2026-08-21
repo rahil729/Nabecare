@@ -21,39 +21,67 @@
 
         <div id="homePage" class="home-page hidden">
             <header class="home-header">
-                <div>
-                    <p class="eyebrow">Welcome back</p>
-                    <h1>Hi, <span id="userName">Aarav</span></h1>
+                <div class="home-brand">
+                    <div class="home-brand-mark"><i class="fas fa-heartbeat"></i></div>
+                    <div>
+                        <p class="eyebrow">NabeCare patient portal</p>
+                        <h1>Hi, <span id="userName">Patient</span></h1>
+                    </div>
                 </div>
-                <button class="ghost-btn" id="logoutBtn">Logout</button>
+                <nav class="home-nav" aria-label="Patient dashboard">
+                    <a class="active" href="#overview"><i class="fas fa-grid-2"></i> Overview</a>
+                    <a href="#appointments"><i class="fas fa-calendar-check"></i> Appointments</a>
+                    <a href="#reports"><i class="fas fa-file-medical"></i> Reports</a>
+                </nav>
+                <button class="ghost-btn" id="logoutBtn"><i class="fas fa-arrow-right-from-bracket"></i> Logout</button>
             </header>
 
-            <section class="hero-card">
-                <div>
-                    <p class="eyebrow">Today’s care snapshot</p>
-                    <h2>Your wellness plan is on track</h2>
-                    <p>Book appointments, review reports, and stay connected with your care team in one place.</p>
-                </div>
-                <button class="primary-btn">Book Appointment</button>
-            </section>
+            <main id="overview" class="dashboard-main">
+                <section class="welcome-banner">
+                    <div>
+                        <p class="eyebrow">Friday, 21 August 2026</p>
+                        <h2>Your care, all in one place.</h2>
+                        <p>Stay on top of appointments, reports, and your everyday wellness goals.</p>
+                    </div>
+                    <div class="banner-art"><i class="fas fa-heart-pulse"></i></div>
+                </section>
 
-            <section class="dashboard-grid">
-                <article class="card">
-                    <div class="card-icon"><i class="fas fa-calendar-check"></i></div>
-                    <h3>Upcoming Visit</h3>
-                    <p>General Checkup • Tomorrow, 10:30 AM</p>
-                </article>
-                <article class="card">
-                    <div class="card-icon"><i class="fas fa-file-medical"></i></div>
-                    <h3>Health Reports</h3>
-                    <p>3 new reports ready to review</p>
-                </article>
-                <article class="card">
-                    <div class="card-icon"><i class="fas fa-comments"></i></div>
-                    <h3>Care Team</h3>
-                    <p>Message your doctor instantly</p>
-                </article>
-            </section>
+                <section class="quick-actions" aria-label="Quick actions">
+                    <button class="action-tile primary-action"><i class="fas fa-calendar-plus"></i><span>Book appointment</span><i class="fas fa-arrow-right tile-arrow"></i></button>
+                    <button class="action-tile"><i class="fas fa-video"></i><span>Start telehealth</span><i class="fas fa-arrow-right tile-arrow"></i></button>
+                    <button class="action-tile"><i class="fas fa-upload"></i><span>Upload report</span><i class="fas fa-arrow-right tile-arrow"></i></button>
+                </section>
+
+                <div class="dashboard-columns">
+                    <div class="dashboard-stack">
+                        <section id="appointments" class="dashboard-panel appointment-panel">
+                            <div class="panel-heading"><div><p class="eyebrow">Next on your calendar</p><h3>Upcoming appointment</h3></div><button class="text-btn">View all <i class="fas fa-arrow-right"></i></button></div>
+                            <div class="appointment-detail">
+                                <div class="date-tile"><strong>24</strong><span>AUG</span></div>
+                                <div class="appointment-info"><h4>General health checkup</h4><p><i class="fas fa-user-doctor"></i> Dr. Ananya Sharma</p><p><i class="fas fa-clock"></i> Monday, 10:30 AM · Video consultation</p></div>
+                                <button class="icon-btn" aria-label="Open appointment"><i class="fas fa-arrow-up-right-from-square"></i></button>
+                            </div>
+                        </section>
+
+                        <section id="reports" class="dashboard-panel">
+                            <div class="panel-heading"><div><p class="eyebrow">Keep an eye on your health</p><h3>Health overview</h3></div><button class="text-btn">View reports <i class="fas fa-arrow-right"></i></button></div>
+                            <div class="metric-grid">
+                                <div class="metric"><span class="metric-icon teal"><i class="fas fa-heart-pulse"></i></span><span><strong>72</strong><small>Heart rate <em>BPM</em></small></span></div>
+                                <div class="metric"><span class="metric-icon orange"><i class="fas fa-droplet"></i></span><span><strong>118/76</strong><small>Blood pressure</small></span></div>
+                                <div class="metric"><span class="metric-icon green"><i class="fas fa-weight-scale"></i></span><span><strong>68.4</strong><small>Weight <em>kg</em></small></span></div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <aside class="dashboard-panel care-panel">
+                        <div class="panel-heading"><div><p class="eyebrow">Your support circle</p><h3>Care team</h3></div><button class="icon-btn" aria-label="Message care team"><i class="fas fa-message"></i></button></div>
+                        <div class="doctor-row"><div class="avatar">AS</div><div><h4>Dr. Ananya Sharma</h4><p>General physician</p></div><span class="online-dot" aria-label="Online"></span></div>
+                        <div class="doctor-row"><div class="avatar purple">RK</div><div><h4>Rahul Kapoor</h4><p>Care coordinator</p></div><span class="online-dot away" aria-label="Away"></span></div>
+                        <button class="outline-btn"><i class="fas fa-comments"></i> Message your care team</button>
+                        <div class="wellness-goal"><div class="goal-label"><span>Wellness goal</span><strong>68%</strong></div><div class="progress-track"><span></span></div><p>Walk 7,000 steps a day</p></div>
+                    </aside>
+                </div>
+            </main>
         </div>
 
         <!-- Left Side - Branding -->

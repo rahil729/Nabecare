@@ -293,7 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 loginForm.reset();
                 document.querySelectorAll('#loginForm .error-message').forEach(el => el.textContent = '');
                 document.querySelectorAll('#loginForm input').forEach(el => el.classList.remove('error', 'success'));
-                const name = document.getElementById('fullName')?.value?.trim() || 'Patient';
+                const name = result.user?.fullName || 'Patient';
                 showHomePage(name || 'Patient');
             } else {
                 showToast(result.message || 'Login failed. Please try again.', 'error');
@@ -635,8 +635,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const otpSubmitBtn = document.getElementById('otpSubmitBtn');
     let otpTimer = null;
     let otpCountdown = 30;
+    let currentOtp = '';
+
+    function createDemoOtp() {
+        currentOtp = String(Math.floor(100000 + Math.random() * 900000));
+        return currentOtp;
+    }
 
     function resetOtpForm() {
+        currentOtp = '';
         otpSection.classList.add('hidden');
         otpSubmitBtn.innerHTML = '<span>Send OTP</span><i class="fas fa-arrow-right"></i>';
         document.querySelectorAll('.otp-box').forEach(box => box.value = '');
@@ -666,6 +673,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 
                 showFieldSuccess(otpPhone);
+                const demoOtp = createDemoOtp();
                 
                 // Show OTP section
                 otpSection.classList.remove('hidden');
@@ -674,7 +682,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Start countdown
                 startOtpTimer();
                 
-                showToast('OTP sent to +91 ' + phoneVal.slice(0, 5) + '*****', 'success');
+                showToast('Demo OTP: ' + demoOtp + ' · sent to +91 ' + phoneVal.slice(0, 5) + '*****', 'success');
                 
                 // Focus first OTP box
                 document.querySelector('.otp-box').focus();
@@ -696,6 +704,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 otpSubmitBtn.innerHTML = '<span class="spinner"></span>';
                 
                 setTimeout(() => {
+                    if (otpValue !== currentOtp) {
+                        otpSubmitBtn.classList.remove('loading');
+                        otpSubmitBtn.innerHTML = '<span>Verify OTP</span><i class="fas fa-check"></i>';
+                        document.getElementById('otpCodeError').textContent = 'Incorrect OTP. Use the code shown in the notification.';
+                        return;
+                    }
+
                     otpSubmitBtn.classList.remove('loading');
                     otpSubmitBtn.innerHTML = '<span>Verify OTP</span><i class="fas fa-check"></i>';
                     
@@ -703,6 +718,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     
                     resetOtpForm();
                     hideOtpLogin();
+                    showHomePage('Patient');
                 }, 2000);
             }
         });
@@ -730,7 +746,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('resendOtp').addEventListener('click', () => {
         startOtpTimer();
-        showToast('OTP resent successfully!', 'info');
+        showToast('Demo OTP: ' + createDemoOtp() + ' · OTP resent successfully!', 'info');
         document.querySelectorAll('.otp-box').forEach(box => box.value = '');
         document.querySelector('.otp-box').focus();
     });
