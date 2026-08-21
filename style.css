@@ -1057,6 +1057,18 @@ body {
     background: var(--primary-light);
 }
 
+.otp-demo-hint {
+    margin: 12px 0;
+    padding: 10px 12px;
+    border: 1px solid #f2d28b;
+    border-radius: 8px;
+    color: #8a5b00;
+    background: #fff8e6;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+}
+
 .timer-text {
     text-align: center;
     font-size: 14px;

@@ -645,6 +645,8 @@ document.addEventListener('DOMContentLoaded', () => {
     function resetOtpForm() {
         currentOtp = '';
         otpSection.classList.add('hidden');
+        document.getElementById('otpDemoHint').classList.add('hidden');
+        document.getElementById('otpDemoHint').textContent = '';
         otpSubmitBtn.innerHTML = '<span>Send OTP</span><i class="fas fa-arrow-right"></i>';
         document.querySelectorAll('.otp-box').forEach(box => box.value = '');
         if (otpTimer) clearInterval(otpTimer);
@@ -677,6 +679,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 // Show OTP section
                 otpSection.classList.remove('hidden');
+                const otpDemoHint = document.getElementById('otpDemoHint');
+                otpDemoHint.textContent = 'Local demo OTP: ' + demoOtp;
+                otpDemoHint.classList.remove('hidden');
                 otpSubmitBtn.innerHTML = '<span>Verify OTP</span><i class="fas fa-check"></i>';
                 
                 // Start countdown
@@ -746,7 +751,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('resendOtp').addEventListener('click', () => {
         startOtpTimer();
-        showToast('Demo OTP: ' + createDemoOtp() + ' · OTP resent successfully!', 'info');
+        const demoOtp = createDemoOtp();
+        const otpDemoHint = document.getElementById('otpDemoHint');
+        otpDemoHint.textContent = 'Local demo OTP: ' + demoOtp;
+        otpDemoHint.classList.remove('hidden');
+        showToast('OTP resent successfully!', 'info');
         document.querySelectorAll('.otp-box').forEach(box => box.value = '');
         document.querySelector('.otp-box').focus();
     });
