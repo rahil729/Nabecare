@@ -16,6 +16,5 @@ services:
   - type: web
     name: nabecare-web
     runtime: static
-    plan: free
     buildCommand: ""
     staticPublishPath: .
