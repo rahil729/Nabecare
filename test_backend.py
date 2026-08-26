@@ -47,6 +47,41 @@ class AuthBackendTests(unittest.TestCase):
         self.backend.register_user(payload)
         self.assertTrue(self.backend.authenticate_user("12-3456-7890-1234", "StrongPass123!"))
 
+    def test_otp_login_is_server_generated_and_one_time(self):
+        payload = {
+            "fullName": "Mira Shah",
+            "phone": "9876543210",
+            "aadhaar": "1234 5678 9012",
+            "password": "SecurePass123!",
+        }
+        self.backend.register_user(payload)
+        self.backend._send_otp_sms = lambda phone, code: None
+
+        self.backend.request_otp("9876543210")
+        code = self.backend._otp_challenges["9876543210"]["code"]
+
+        user = self.backend.verify_otp("9876543210", code)
+        self.assertEqual(user["fullName"], "Mira Shah")
+        self.assertIsNone(self.backend.verify_otp("9876543210", code))
+
+    def test_registration_rejects_duplicate_mobile_number(self):
+        first_user = {
+            "fullName": "First User",
+            "phone": "9876543210",
+            "aadhaar": "1234 5678 9012",
+            "password": "SecurePass123!",
+        }
+        second_user = {
+            "fullName": "Second User",
+            "phone": "+91 9876543210",
+            "aadhaar": "1111 2222 3333",
+            "password": "SecurePass123!",
+        }
+        self.backend.register_user(first_user)
+
+        with self.assertRaisesRegex(ValueError, "Mobile number is already registered"):
+            self.backend.register_user(second_user)
+
 
 if __name__ == "__main__":
     unittest.main()

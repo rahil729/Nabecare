@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: nabecare-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    envVars:
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_PHONE_NUMBER
+        sync: false
+
+  - type: static
+    name: nabecare-web
+    buildCommand: ""
+    staticPublishPath: .

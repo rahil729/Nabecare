@@ -125,7 +125,7 @@ body {
    BRAND SECTION (LEFT)
    ========================================== */
 .brand-section {
-    flex: 1;
+    flex: 1.15;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -145,7 +145,7 @@ body {
 }
 
 .brand-content {
-    max-width: 440px;
+    max-width: 760px;
     width: 100%;
     color: white;
     position: relative;
@@ -258,7 +258,7 @@ body {
     background: rgba(255, 255, 255, 0.16);
     border-radius: 24px;
     border: 1px solid rgba(255, 255, 255, 0.24);
-    padding: 36px;
+    padding: 32px;
     box-shadow: 0 20px 52px rgba(0, 0, 0, 0.16);
 }
 
@@ -287,7 +287,7 @@ body {
 
 .intro-card {
     padding: 0 18px;
-    min-height: 0;
+    min-height: 190px;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -332,6 +332,10 @@ body {
 }
 
 @media (max-width: 1100px) {
+    .brand-content {
+        max-width: 640px;
+    }
+
     .intro-grid {
         grid-template-columns: 1fr;
     }
@@ -1528,6 +1532,16 @@ body {
 }
 
 @media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .brand-section,
+    .auth-section {
+        flex: none;
+        width: 100%;
+    }
+
     .home-page { padding: 24px 16px; }
     .home-header { align-items: stretch; flex-wrap: wrap; }
     .home-brand { flex: 1; }
@@ -1547,6 +1561,15 @@ body {
 
     .brand-content h1 {
         font-size: 28px;
+    }
+
+    .brand-intro {
+        margin-top: 32px;
+        padding: 24px;
+    }
+
+    .brand-intro-header h2 {
+        font-size: 24px;
     }
 
     .brand-content > p {
@@ -1573,6 +1596,15 @@ body {
 @media (max-width: 480px) {
     .brand-section {
         padding: 28px 16px 24px;
+    }
+
+    .brand-intro {
+        padding: 20px;
+    }
+
+    .intro-card {
+        padding-left: 0;
+        padding-right: 0;
     }
 
     .auth-section {

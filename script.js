@@ -2,6 +2,11 @@
    NABECARE - Healthcare Login/Signup JavaScript
    ========================================== */
 
+const configuredApiUrl = window.NABECARE_API_URL || '';
+const API_BASE_URL = configuredApiUrl.includes('REPLACE_WITH_RENDER')
+    ? 'http://127.0.0.1:8001'
+    : configuredApiUrl.replace(/\/$/, '');
+
 document.addEventListener('DOMContentLoaded', () => {
 
     // ==========================================
@@ -281,7 +286,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.innerHTML = '<span class="spinner"></span>';
         
         try {
-            const response = await fetch('http://127.0.0.1:8001/login', {
+            const response = await fetch(`${API_BASE_URL}/login`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ identifier, password })
@@ -520,7 +525,7 @@ document.addEventListener('DOMContentLoaded', () => {
             };
             
             try {
-                const response = await fetch('http://127.0.0.1:8001/register', {
+                const response = await fetch(`${API_BASE_URL}/register`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
@@ -635,15 +640,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const otpSubmitBtn = document.getElementById('otpSubmitBtn');
     let otpTimer = null;
     let otpCountdown = 30;
-    let currentOtp = '';
-
-    function createDemoOtp() {
-        currentOtp = String(Math.floor(100000 + Math.random() * 900000));
-        return currentOtp;
-    }
 
     function resetOtpForm() {
-        currentOtp = '';
         otpSection.classList.add('hidden');
         document.getElementById('otpDemoHint').classList.add('hidden');
         document.getElementById('otpDemoHint').textContent = '';
@@ -658,7 +656,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (otpForm) {
-        otpForm.addEventListener('submit', (e) => {
+        otpForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             
             const phoneVal = otpPhone.value.replace(/\D/g, '');
@@ -675,22 +673,33 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 
                 showFieldSuccess(otpPhone);
-                const demoOtp = createDemoOtp();
-                
-                // Show OTP section
-                otpSection.classList.remove('hidden');
-                const otpDemoHint = document.getElementById('otpDemoHint');
-                otpDemoHint.textContent = 'Local demo OTP: ' + demoOtp;
-                otpDemoHint.classList.remove('hidden');
-                otpSubmitBtn.innerHTML = '<span>Verify OTP</span><i class="fas fa-check"></i>';
-                
-                // Start countdown
-                startOtpTimer();
-                
-                showToast('Demo OTP: ' + demoOtp + ' · sent to +91 ' + phoneVal.slice(0, 5) + '*****', 'success');
-                
-                // Focus first OTP box
-                document.querySelector('.otp-box').focus();
+                otpSubmitBtn.classList.add('loading');
+                otpSubmitBtn.innerHTML = '<span class="spinner"></span>';
+                try {
+                    const response = await fetch(`${API_BASE_URL}/otp/request`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ phone: phoneVal })
+                    });
+                    const result = await response.json();
+                    if (!response.ok || !result.success) {
+                        showFieldError(otpPhone, document.getElementById('otpPhoneError'), result.message || 'Unable to send OTP');
+                        return;
+                    }
+                    otpSection.classList.remove('hidden');
+                    document.getElementById('otpDemoHint').classList.add('hidden');
+                    otpSubmitBtn.innerHTML = '<span>Verify OTP</span><i class="fas fa-check"></i>';
+                    startOtpTimer();
+                    showToast('OTP sent to your registered mobile number.', 'success');
+                    document.querySelector('.otp-box').focus();
+                } catch (error) {
+                    showToast('Unable to reach the authentication server. Please try again.', 'error');
+                } finally {
+                    otpSubmitBtn.classList.remove('loading');
+                    if (otpSection.classList.contains('hidden')) {
+                        otpSubmitBtn.innerHTML = '<span>Send OTP</span><i class="fas fa-arrow-right"></i>';
+                    }
+                }
             } else {
                 // Step 2: Verify OTP
                 let otpValue = '';
@@ -708,23 +717,29 @@ document.addEventListener('DOMContentLoaded', () => {
                 otpSubmitBtn.classList.add('loading');
                 otpSubmitBtn.innerHTML = '<span class="spinner"></span>';
                 
-                setTimeout(() => {
-                    if (otpValue !== currentOtp) {
-                        otpSubmitBtn.classList.remove('loading');
-                        otpSubmitBtn.innerHTML = '<span>Verify OTP</span><i class="fas fa-check"></i>';
-                        document.getElementById('otpCodeError').textContent = 'Incorrect OTP. Use the code shown in the notification.';
+                try {
+                    const response = await fetch(`${API_BASE_URL}/otp/verify`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ phone: phoneVal, code: otpValue })
+                    });
+                    const result = await response.json();
+                    if (!response.ok || !result.success) {
+                        document.getElementById('otpCodeError').textContent = result.message || 'Invalid or expired OTP';
                         return;
                     }
-
                     otpSubmitBtn.classList.remove('loading');
                     otpSubmitBtn.innerHTML = '<span>Verify OTP</span><i class="fas fa-check"></i>';
-                    
                     showToast('OTP verified! Welcome to NabeCare.', 'success');
-                    
                     resetOtpForm();
                     hideOtpLogin();
-                    showHomePage('Patient');
-                }, 2000);
+                    showHomePage(result.user?.fullName || 'Patient');
+                } catch (error) {
+                    showToast('Unable to reach the authentication server. Please try again.', 'error');
+                } finally {
+                    otpSubmitBtn.classList.remove('loading');
+                    otpSubmitBtn.innerHTML = '<span>Verify OTP</span><i class="fas fa-check"></i>';
+                }
             }
         });
     }
@@ -749,15 +764,33 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 1000);
     }
 
-    document.getElementById('resendOtp').addEventListener('click', () => {
-        startOtpTimer();
-        const demoOtp = createDemoOtp();
-        const otpDemoHint = document.getElementById('otpDemoHint');
-        otpDemoHint.textContent = 'Local demo OTP: ' + demoOtp;
-        otpDemoHint.classList.remove('hidden');
-        showToast('OTP resent successfully!', 'info');
-        document.querySelectorAll('.otp-box').forEach(box => box.value = '');
-        document.querySelector('.otp-box').focus();
+    document.getElementById('resendOtp').addEventListener('click', async () => {
+        const phoneVal = otpPhone.value.replace(/\D/g, '');
+        const resendBtn = document.getElementById('resendOtp');
+        resendBtn.disabled = true;
+        try {
+            const response = await fetch(`${API_BASE_URL}/otp/request`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ phone: phoneVal })
+            });
+            const result = await response.json();
+            if (!response.ok || !result.success) {
+                showToast(result.message || 'Unable to resend OTP.', 'error');
+                return;
+            }
+            startOtpTimer();
+            showToast('OTP resent successfully.', 'info');
+            document.querySelectorAll('.otp-box').forEach(box => {
+                box.value = '';
+                box.classList.remove('filled');
+            });
+            document.querySelector('.otp-box').focus();
+        } catch (error) {
+            showToast('Unable to reach the authentication server. Please try again.', 'error');
+        } finally {
+            if (otpCountdown > 0) resendBtn.disabled = true;
+        }
     });
 
     // OTP input auto-focus
