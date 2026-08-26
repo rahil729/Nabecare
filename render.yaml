@@ -12,7 +12,8 @@ services:
       - key: TWILIO_PHONE_NUMBER
         sync: false
 
-  - type: static
+  - type: web
     name: nabecare-web
+    runtime: static
     buildCommand: ""
     staticPublishPath: .
