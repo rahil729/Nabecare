@@ -2,9 +2,9 @@
 
 This repository contains the code for a mobile, backend and web applications for nabecare.
 
-## Real OTP Login
+## Optional OTP Login
 
-The web OTP login sends codes through Twilio. Configure the backend before starting it:
+OTP login is currently hidden from the public login screen so the app can be used without paid SMS. If it is enabled later, it sends codes through Twilio. Configure the backend before starting it:
 
 ```powershell
 $env:TWILIO_ACCOUNT_SID = "your-account-sid"
