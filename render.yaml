@@ -2,6 +2,7 @@ services:
   - type: web
     name: nabecare-api
     runtime: python
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: python server.py
     envVars:
@@ -15,5 +16,6 @@ services:
   - type: web
     name: nabecare-web
     runtime: static
+    plan: free
     buildCommand: ""
     staticPublishPath: .
